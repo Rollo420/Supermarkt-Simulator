@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ck566o1o6sn3u"]
+
+[ext_resource type="Script" uid="uid://dxbayvyx8eky8" path="res://items/base/BaseItem.gd" id="1_q5fqo"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q5fqo"]
+radius = 0.9398936
+
+[sub_resource type="SphereMesh" id="SphereMesh_xomvb"]
+
+[node name="Birne" type="RigidBody3D" unique_id=176123048]
+script = ExtResource("1_q5fqo")
+metadata/_custom_type_script = "uid://dxbayvyx8eky8"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1376129161]
+shape = SubResource("SphereShape3D_q5fqo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=670552850]
+mesh = SubResource("SphereMesh_xomvb")

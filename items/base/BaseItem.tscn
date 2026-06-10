@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://iluj4ywte7u7"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_quo3c"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7p6ji"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gki0j"]
+height = 2.6279297
+radius = 0.68603516
+
+[node name="BaseItem" type="RigidBody3D" unique_id=133304035]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=259815189]
+mesh = SubResource("CylinderMesh_quo3c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1660408977]
+shape = SubResource("CylinderShape3D_7p6ji")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=356658072]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2021628294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03189981, -0.11486173, -0.106515884)
+shape = SubResource("CylinderShape3D_gki0j")

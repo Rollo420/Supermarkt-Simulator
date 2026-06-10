@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b4y62mjv1nsah"]
+
+[ext_resource type="Script" uid="uid://8la3q0ix8caf" path="res://items/food/apfel/apfel.gd" id="1_cwbhd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cwbhd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2ubj"]
+
+[node name="Apfel" type="RigidBody3D" unique_id=1504041623]
+script = ExtResource("1_cwbhd")
+metadata/_custom_type_script = "uid://dxbayvyx8eky8"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=922963934]
+mesh = SubResource("BoxMesh_cwbhd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1764693713]
+shape = SubResource("BoxShape3D_y2ubj")
