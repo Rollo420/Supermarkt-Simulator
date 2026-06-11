@@ -1,11 +1,10 @@
-[gd_scene format=3 uid="uid://d0v8d7onvppe7"]
+[gd_scene format=3 uid="uid://b84hb4600gh24"]
 
 [ext_resource type="PackedScene" uid="uid://bfxo8gia1uvqg" path="res://ground.tscn" id="1_7cbci"]
+[ext_resource type="Script" uid="uid://dqhrxb787wllm" path="res://world/World.gd" id="1_msbq4"]
 [ext_resource type="PackedScene" uid="uid://bwfwm03a4f83b" path="res://player/player.tscn" id="2_e8rt6"]
 [ext_resource type="PackedScene" uid="uid://b4y62mjv1nsah" path="res://items/food/apfel/apfel.tscn" id="3_qisuw"]
 [ext_resource type="PackedScene" uid="uid://ck566o1o6sn3u" path="res://items/food/birne/birne.tscn" id="4_e1txc"]
-
-[sub_resource type="GDScript" id="GDScript_mchh2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qisuw"]
 
@@ -17,7 +16,7 @@ background_mode = 2
 sky = SubResource("Sky_e1txc")
 
 [node name="world" type="Node3D" unique_id=584987248]
-script = SubResource("GDScript_mchh2")
+script = ExtResource("1_msbq4")
 
 [node name="Ground" parent="." unique_id=365126107 instance=ExtResource("1_7cbci")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1012297, 0)

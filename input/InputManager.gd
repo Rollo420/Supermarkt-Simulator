@@ -1,15 +1,19 @@
-# res://input/InputManager.gd
 extends Node
 
 enum ControllerMode {
-	SINGLE_PLAYER,      # 1 Joy-Con Paar = 1 Spieler
-	SPLIT_SCREEN,       # 2 Joy-Con Paare = 2 Spieler + Splitscreen
-	ONLINE              # Eigener Controller pro Gerät
+	SINGLE_PLAYER,      # 1 Spieler (1 Paar)
+	SPLIT_SCREEN,       # 2 Spieler Lokal (2 Paare)
+	ONLINE              # Online-Modus
 }
 
 var mode: ControllerMode = ControllerMode.SINGLE_PLAYER
 var connected_joypads: Array = []
-var joycon_pairs: int = 0
+
+# Speichert die strikte Zuweisung: Welches Gerät gehört welchem Spieler
+var player_devices: Dictionary = {
+	1: -1,
+	2: -1
+}
 
 signal mode_changed(new_mode: ControllerMode)
 
@@ -20,21 +24,30 @@ func _ready() -> void:
 func _scan_joypads() -> void:
 	connected_joypads = Input.get_connected_joypads()
 	
-	# Mit BetterJoy = jedes Gerät ist bereits ein vollständiges Paar
-	joycon_pairs = connected_joypads.size()
-	
 	print("=== Controller Update ===")
-	print("Verbundene Controller: ", connected_joypads.size())
-	print("Joy-Con Paare: ", joycon_pairs)
-	for device in connected_joypads:
-		print("  Gerät ", device, ": ", Input.get_joy_name(device))
+	print("Verbundene Controller gesamt: ", connected_joypads.size())
 	
-	# Automatisch Modus setzen — aber nur wenn nicht ONLINE
-	if mode != ControllerMode.ONLINE:
-		if joycon_pairs >= 2:
-			_set_mode(ControllerMode.SPLIT_SCREEN)
-		else:
-			_set_mode(ControllerMode.SINGLE_PLAYER)
+	for device in connected_joypads:
+		var name = Input.get_joy_name(device)
+		print("  Gerät ", device, ": ", name)
+	
+	# Da BetterJoy aus ist, weisen wir die nativen Windows-Paare einfach der Reihe nach zu
+	if connected_joypads.size() >= 2:
+		player_devices[1] = connected_joypads[0] # Erstes Joy-Con Paar -> Spieler 1
+		player_devices[2] = connected_joypads[1] # Zweites Joy-Con Paar -> Spieler 2
+		_set_mode(ControllerMode.SPLIT_SCREEN)
+	elif connected_joypads.size() == 1:
+		player_devices[1] = connected_joypads[0]
+		player_devices[2] = -1
+		_set_mode(ControllerMode.SINGLE_PLAYER)
+	else:
+		# Tastatur-Fallback für Tests
+		player_devices[1] = 0
+		player_devices[2] = -1
+		_set_mode(ControllerMode.SINGLE_PLAYER)
+		
+	# Konfiguriere die InputMap neu, damit kein Controller in den anderen reinpfuscht
+	_configure_input_map_devices()
 
 func _on_joypad_changed(device_id: int, connected: bool) -> void:
 	print("Controller ", device_id, " verbunden: ", connected)
@@ -42,12 +55,34 @@ func _on_joypad_changed(device_id: int, connected: bool) -> void:
 
 func _set_mode(new_mode: ControllerMode) -> void:
 	if mode == new_mode:
-		return  # Nichts geändert
+		return
 	mode = new_mode
 	print("→ Modus gewechselt zu: ", ControllerMode.keys()[new_mode])
 	emit_signal("mode_changed", new_mode)
 
-# Von außen setzen (z.B. für Online Modus aus dem Menü)
+# Trennt die Controller-Signale in der InputMap strikt voneinander
+func _configure_input_map_devices() -> void:
+	_assign_device_to_player_actions(1, player_devices[1])
+	_assign_device_to_player_actions(2, player_devices[2])
+
+func _assign_device_to_player_actions(p_id: int, dev_id: int) -> void:
+	var prefix = "p" + str(p_id) + "_"
+	var actions = [
+		prefix + "move_left", prefix + "move_right",
+		prefix + "move_forward", prefix + "move_back",
+		prefix + "look_left", prefix + "look_right",
+		prefix + "look_up", prefix + "look_down",
+		prefix + "jump", prefix + "interact"
+	]
+	
+	for action in actions:
+		if InputMap.has_action(action):
+			var events = InputMap.action_get_events(action)
+			for event in events:
+				if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+					# Wichtig: Höre NUR auf dieses eine zugewiesene Gerät!
+					event.device = dev_id
+
 func set_online_mode() -> void:
 	_set_mode(ControllerMode.ONLINE)
 
@@ -61,25 +96,15 @@ func get_player_count() -> int:
 		_:
 			return 1
 
+func get_player_device(p_id: int) -> int:
+	return player_devices.get(p_id, -1)
+
 func get_movement_vector(player_id: int) -> Vector2:
-	match mode:
-		ControllerMode.SINGLE_PLAYER:
-			return Input.get_vector(
-				"p1_move_left", "p1_move_right",
-				"p1_move_forward", "p1_move_back"
-			)
-		ControllerMode.SPLIT_SCREEN, ControllerMode.ONLINE:
-			if player_id == 1:
-				return Input.get_vector(
-					"p1_move_left", "p1_move_right",
-					"p1_move_forward", "p1_move_back"
-				)
-			else:
-				return Input.get_vector(
-					"p2_move_left", "p2_move_right",
-					"p2_move_forward", "p2_move_back"
-				)
-	return Vector2.ZERO
+	var p = "p" + str(player_id) + "_"
+	return Input.get_vector(
+		p + "move_left", p + "move_right",
+		p + "move_forward", p + "move_back"
+	)
 
 func get_look_vector(player_id: int) -> Vector2:
 	var p = "p" + str(player_id) + "_"
