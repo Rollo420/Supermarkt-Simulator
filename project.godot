@@ -15,6 +15,11 @@ run/main_scene="uid://bwfwm03a4f83b"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+InputManager="*uid://d0b7qerxs4vf7"
+NetworkManager="*uid://cb6vee72td5rl"
+
 [input]
 
 ui_left={
