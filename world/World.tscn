@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b84hb4600gh24"]
 
-[ext_resource type="PackedScene" uid="uid://bfxo8gia1uvqg" path="res://ground.tscn" id="1_7cbci"]
-[ext_resource type="Script" uid="uid://dqhrxb787wllm" path="res://world/World.gd" id="1_msbq4"]
-[ext_resource type="PackedScene" uid="uid://bwfwm03a4f83b" path="res://player/player.tscn" id="2_e8rt6"]
-[ext_resource type="PackedScene" uid="uid://b4y62mjv1nsah" path="res://items/food/apfel/apfel.tscn" id="3_qisuw"]
-[ext_resource type="PackedScene" uid="uid://ck566o1o6sn3u" path="res://items/food/birne/birne.tscn" id="4_e1txc"]
+[ext_resource type="Script" uid="uid://dqhrxb787wllm" path="res://world/World.gd" id="1_ahhnx"]
+[ext_resource type="PackedScene" uid="uid://bfxo8gia1uvqg" path="res://ground.tscn" id="2_0wlj7"]
+[ext_resource type="PackedScene" uid="uid://bwfwm03a4f83b" path="res://player/player.tscn" id="3_dodpj"]
+[ext_resource type="PackedScene" uid="uid://b4y62mjv1nsah" path="res://items/food/apfel/apfel.tscn" id="4_txrfu"]
+[ext_resource type="PackedScene" uid="uid://ck566o1o6sn3u" path="res://items/food/birne/birne.tscn" id="5_crsqw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qisuw"]
 
@@ -16,15 +16,15 @@ background_mode = 2
 sky = SubResource("Sky_e1txc")
 
 [node name="world" type="Node3D" unique_id=584987248]
-script = ExtResource("1_msbq4")
+script = ExtResource("1_ahhnx")
 
-[node name="Ground" parent="." unique_id=365126107 instance=ExtResource("1_7cbci")]
+[node name="Ground" parent="." unique_id=365126107 instance=ExtResource("2_0wlj7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1012297, 0)
 
-[node name="Player2" parent="." unique_id=1814807783 instance=ExtResource("2_e8rt6")]
+[node name="Player2" parent="." unique_id=1814807783 instance=ExtResource("3_dodpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5645695, -0.044747114, 1.8573929)
 
-[node name="Apfel" parent="." unique_id=1504041623 instance=ExtResource("3_qisuw")]
+[node name="Apfel" parent="." unique_id=1504041623 instance=ExtResource("4_txrfu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.067979, 2.4836388, 4.183854)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1255550876]
@@ -32,5 +32,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.067979, 2.4836388, 4.183854
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=808492323]
 environment = SubResource("Environment_qisuw")
 
-[node name="Birne" parent="." unique_id=176123048 instance=ExtResource("4_e1txc")]
+[node name="Birne" parent="." unique_id=176123048 instance=ExtResource("5_crsqw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0708485, 0.09324837, 2.5058737)

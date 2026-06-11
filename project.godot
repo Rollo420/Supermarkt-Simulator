@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Super Markt Simulartor"
-run/main_scene="uid://bwfwm03a4f83b"
+run/main_scene="uid://iejqks6a02ev"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 

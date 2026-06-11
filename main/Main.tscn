@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://iejqks6a02ev"]
+
+[ext_resource type="Script" uid="uid://cf7c6gomfy6m7" path="res://main/Main.gd" id="1_qv31u"]
+
+[node name="Main" type="Control" unique_id=423422222]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_qv31u")
