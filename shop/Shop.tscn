@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://r7k0ck40eoi4"]
+
+[ext_resource type="Script" uid="uid://cmfheshypuod6" path="res://shop/Shop.gd" id="1_o2e12"]
+[ext_resource type="PackedScene" uid="uid://b4y62mjv1nsah" path="res://items/food/apfel/apfel.tscn" id="2_mq270"]
+[ext_resource type="PackedScene" uid="uid://ck566o1o6sn3u" path="res://items/food/birne/birne.tscn" id="3_nxcqm"]
+
+[node name="Shop" type="Control" unique_id=2130726434]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_o2e12")
+shop_items = Array[PackedScene]([ExtResource("2_mq270"), ExtResource("3_nxcqm")])
+
+[node name="Panel" type="Panel" parent="." unique_id=606669066]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1794871384]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MoneyLabel" type="Label" parent="Panel/VBoxContainer" unique_id=271932337]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer" unique_id=553555992]
+layout_mode = 2
+
+[node name="ItemList" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer" unique_id=819385225]
+layout_mode = 2

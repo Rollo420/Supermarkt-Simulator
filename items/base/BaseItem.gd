@@ -2,7 +2,7 @@
 class_name BaseItem
 extends RigidBody3D
 
-# Stats die JEDES Item hat
+# Stats, die JEDES Item hat
 @export var item_name: String = "Item"
 @export var price: float = 1.0
 @export var weight: float = 0.5

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bwfwm03a4f83b" path="res://player/player.tscn" id="3_dodpj"]
 [ext_resource type="PackedScene" uid="uid://b4y62mjv1nsah" path="res://items/food/apfel/apfel.tscn" id="4_txrfu"]
 [ext_resource type="PackedScene" uid="uid://ck566o1o6sn3u" path="res://items/food/birne/birne.tscn" id="5_crsqw"]
+[ext_resource type="PackedScene" uid="uid://r7k0ck40eoi4" path="res://shop/Shop.tscn" id="6_dodpj"]
+[ext_resource type="Script" uid="uid://cmfheshypuod6" path="res://shop/Shop.gd" id="7_txrfu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qisuw"]
 
@@ -34,3 +36,13 @@ environment = SubResource("Environment_qisuw")
 
 [node name="Birne" parent="." unique_id=176123048 instance=ExtResource("5_crsqw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0708485, 0.09324837, 2.5058737)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=214257252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1812696, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1460311454]
+
+[node name="Shop" parent="CanvasLayer" unique_id=2130726434 node_paths=PackedStringArray("spawn_point") instance=ExtResource("6_dodpj")]
+script = ExtResource("7_txrfu")
+shop_items = Array[PackedScene]([ExtResource("4_txrfu"), ExtResource("5_crsqw")])
+spawn_point = NodePath("../../Marker3D")
